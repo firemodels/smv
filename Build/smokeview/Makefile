@@ -280,8 +280,8 @@ intel_linux_db : $(obj)
 # ------------- gnu_linux_db ----------------
 
 gnu_linux_db : CFLAGS    = -O0 -ggdb -Wall -Wno-parentheses -Wno-unknown-pragmas -Wno-comment -Wno-address -Wshadow \
-                        -Wundef -Wswitch-enum -Wnull-dereference -Winit-self -Wpointer-arith -Wunreachable-code \
-                        -D _DEBUG  $(CFLAGS_COM)
+                           -Wundef -Wnull-dereference -Winit-self -Wpointer-arith -Wunreachable-code \
+                           -D _DEBUG  $(CFLAGS_COM)
 gnu_linux_db : CC        = gcc
 gnu_linux_db : CPP       = g++
 gnu_linux_db : exe       = smokeview_linux_db
