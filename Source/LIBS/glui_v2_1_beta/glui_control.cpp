@@ -1221,6 +1221,7 @@ void         GLUI_Control::unhide_internal( int recurse )
 {
   GLUI_Node *node;
 
+  // Children of closed rollouts stay in collapsed_node until their rollout opens.
   node = (GLUI_Node *) this;
   while( node != NULL ) {
     /*    printf( "unhide: %s [%d]\n", ((GLUI_Control*)node)->name.string, 
@@ -1233,13 +1234,4 @@ void         GLUI_Control::unhide_internal( int recurse )
     node = node->next();
   }
 
-  node = this->collapsed_node.first_child();
-  while( node != NULL ) {
-    ((GLUI_Control*)node)->hidden = false;
-
-    if ( recurse AND node->first_child() != NULL )  
-      ((GLUI_Control*) node->first_child())->unhide_internal(true);
-      
-    node = node->next();
-  }
 }
