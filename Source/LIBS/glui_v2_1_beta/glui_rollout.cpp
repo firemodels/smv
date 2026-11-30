@@ -44,7 +44,8 @@ void    GLUI_Rollout::open( void )
   collapsed_node.child_head = NULL;
   collapsed_node.child_tail = NULL;
 
-  if ( child_head != NULL ) {
+  // A rollout opened inside a hidden parent becomes visible with that parent.
+  if ( child_head != NULL AND NOT hidden ) {
     ((GLUI_Control*) child_head)->unhide_internal( true );
   }
 
