@@ -7,7 +7,6 @@ BUILD_DIR = ../../../Build
 LIB_DIR = $(BUILD_DIR)/LIBS
 FREEGLUT_DIR=../../../../libs/freeglut
 
-SMV_TESTFLAG =
 CHECK_SOURCE_REPORT ?= checksource_linux.txt
 
 # Intel compiler definitions
@@ -280,17 +279,17 @@ intel_linux_db : $(obj)
 
 # ------------- gnu_linux_db ----------------
 
-gnu_linux_db : CFLAGS = -O0 -ggdb -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion \
-               -Wformat=2 -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition \
-               -Wbad-function-cast -Wcast-qual -Wcast-align -Wundef -Wswitch-enum -Wnull-dereference \
-               -Winit-self -Wpointer-arith -Wunreachable-code -Wwrite-strings -D_DEBUG \
-               $(CFLAGS_COM)
+gnu_linux_db : CFLAGS    = -O0 -ggdb -Wall -Wno-parentheses -Wno-unknown-pragmas -Wno-comment -Wno-address -Wshadow \
+                           -Wundef -Wnull-dereference -Winit-self -Wpointer-arith -Wunreachable-code \
+                           -D _DEBUG  $(CFLAGS_COM)
 gnu_linux_db : CC        = gcc
 gnu_linux_db : CPP       = g++
-gnu_linux_db : exe       = smokeview_linux$(SMV_TESTSTRING)$(SMV_PROFILESTRING)
+gnu_linux_db : exe       = smokeview_linux_db
+# -Wbad-function-cast \
 
 gnu_linux_db : $(obj)
-	$(CPP) -o $(bin)/$(exe) $(obj) $(LFLAGS) -L $(LIB_DIR)/gnu_linux $(SMV_LIBS_LINUX) $(SYSTEM_LIBS_LINUX)
+	$(CPP) -o $(bin)/$(exe) $(obj) $(LFLAGS_COM) $(LFLAGS) -L $(LIB_DIR)/gnu_linux $(SMV_LIBS_LINUX) $(SYSTEM_LIBS_LINUX)
+
 
 # ------------- gnu_linux ----------------
 
