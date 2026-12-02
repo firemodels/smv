@@ -4171,7 +4171,7 @@ void DoNonStereo(void){
         GifEnd();
       }
     }
-    if(stop_rendering==1||stept==0){
+    if(render_times==RENDER_SINGLETIME||stop_rendering==1||stept==0){
       assert(render_skip>0);
       RenderState(RENDER_OFF);
     }
