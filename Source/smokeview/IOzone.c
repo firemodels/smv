@@ -2238,7 +2238,7 @@ void DrawZoneSmoke(roomdata *roomi){
 
 /* ------------------ DrawZoneFirePlume ------------------------ */
 
-void DrawZoneFirePlume(float diameter, float height, float maxheight,float maxdiam){
+void DrawZoneFirePlume(float diameter, float height, float maxheight){
   unsigned char firecolor[3] = {255,128,0};
 
   if(height <= maxheight){
@@ -2255,13 +2255,13 @@ void DrawZoneFirePlume(float diameter, float height, float maxheight,float maxdi
 
     dh = height - maxheight;
     dlower1 = diameter;
-    dupper1 = MIN(maxdiam, diameter*dh/height);
+    dupper1 = diameter * dh / height;
     DrawTruncCone(dlower1, dupper1, maxheight, firecolor);
 
     glPushMatrix();
     glTranslatef(0.0, 0.0, maxheight - dupper1 / 2.0);
     dlower2 = 0.0;
-    dupper2 = MIN(maxdiam, 2.0*dh);
+    dupper2 = 2.0 * dh;
     DrawTruncCone(dlower2, dupper2, dupper1 / 2.0, firecolor);
     glPopMatrix();
   }
@@ -2292,19 +2292,17 @@ void DrawZoneFireData(void){
           firedata *firei;
           roomdata *roomi;
           float deltaz;
-          float maxdiam;
 
           // radius/plumeheight = .268 = atan(15 degrees)
           firei = global_scase.fireinfo + i;
           roomi = global_scase.roominfo + firei->roomnumber-1;
-          maxdiam = MIN(roomi->dx, roomi->dy);
           diameter = SCALE2SMV(zonefdiambase[i]);
           deltaz = SCALE2SMV(zonefbasebase[i]);
           maxheight=roomi->z1-roomi->z0-deltaz;
           flameheight = SCALE2SMV(zonefheightbase[i]);
           glPushMatrix();
           glTranslatef(firei->absx,firei->absy,roomi->z0+deltaz);
-          DrawZoneFirePlume(diameter,flameheight,maxheight, maxdiam);
+          DrawZoneFirePlume(diameter,flameheight,maxheight);
           glPopMatrix();
         }
       }
@@ -2312,18 +2310,16 @@ void DrawZoneFireData(void){
         if(qdot>0.0f){
           firedata *firei;
           roomdata *roomi;
-          float maxdiam;
 
           // radius/plumeheight = .268 = atan(15 degrees)
           firei = global_scase.fireinfo + i;
           roomi = global_scase.roominfo + firei->roomnumber-1;
-          maxdiam = MIN(roomi->dx, roomi->dy);
           maxheight=roomi->z1-firei->absz;
           flameheight = SCALE2SMV((0.23f*pow((double)qdot,(double)0.4)/(1.0f+2.0f*0.268f)));
           diameter = 2.0*flameheight*0.268f;
           glPushMatrix();
           glTranslatef(firei->absx,firei->absy,firei->absz);
-          DrawZoneFirePlume(diameter,flameheight,maxheight, maxdiam);
+          DrawZoneFirePlume(diameter,flameheight,maxheight);
           glPopMatrix();
         }
       }
