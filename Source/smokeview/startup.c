@@ -508,7 +508,6 @@ void SetupGlut(int argc, char **argv){
       max_screenHeight = screenHeight;
     }
     InitOpenGL(PRINT);
-    opengl_setup = 1;
   }
 
   NewMemory((void **)&rgbptr,MAXRGB*sizeof(float *));
@@ -709,6 +708,8 @@ void InitOpenGL(int option){
   if(option==PRINT){
     if(verbose_output==1)PRINTF("%s\n\n", "complete");
   }
+  opengl_setup = 1;
+  UpdateVentOffset(nearclip, farclip, 1);
 }
 
 /* ------------------ Set3DSmokeStartup ------------------------ */
