@@ -16,7 +16,6 @@
 //#define pp_OPACITY_DEBUG    // output hrrpuv opacity in center of each mesh
 //#define pp_GLUT_DEBUG       // add debug print for glut debugging
 //#define pp_READ_KEYBOARD    // read keyboard in the command shell so the visualization can be paused 
-//#define pp_GETMESH          // fast algorithm for finding a mesh
 
 //*** options: windows
 

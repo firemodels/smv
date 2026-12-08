@@ -197,10 +197,4 @@
 #endif
 #endif
 
-#ifdef pp_GETMESH
-#define GETMESH GetMeshTest
-#else
-#define GETMESH GetMesh
-#endif
-
 #endif

@@ -1444,37 +1444,17 @@ void GetSmokeDir(float *mm){
   eye_position_smv[1] = -DOT3(mm + 4, mm + 12) / mscale[1];
   eye_position_smv[2] = -DOT3(mm + 8, mm + 12) / mscale[2];
 
-#ifdef pp_GETMESH
-  for(j = 0; j < global_scase.meshescoll.nmeshes + 1; j++){
-#else
   for(j = 0; j < global_scase.meshescoll.nmeshes; j++){
-#endif
     meshdata *meshj;
     int i;
     float absangle, cosangle, minangle, mincosangle;
     int iminangle, alphadir, minalphadir;
 
-#ifdef pp_GETMESH
-    if(j < global_scase.meshescoll.nmeshes){
-      meshj = global_scase.meshescoll.meshinfo + j;
-      dx = meshj->boxmiddle_smv[0] - eye_position_smv[0];
-      dy = meshj->boxmiddle_smv[1] - eye_position_smv[1];
-      dz = meshj->boxmiddle_smv[2] - eye_position_smv[2];
-      meshj->eyedist = sqrt(dx * dx + dy * dy + dz * dz);
-    }
-    else{
-      dx = sceneinfo->xyz_mid_smv[0] - eye_position_smv[0];
-      dy = sceneinfo->xyz_mid_smv[1] - eye_position_smv[1];
-      dz = sceneinfo->xyz_mid_smv[2] - eye_position_smv[2];
-      sceneinfo->eyedist = sqrt(dx * dx + dy * dy + dz * dz);
-    }
-#else
     meshj = global_scase.meshescoll.meshinfo + j;
     dx = meshj->boxmiddle_smv[0] - eye_position_smv[0];
     dy = meshj->boxmiddle_smv[1] - eye_position_smv[1];
     dz = meshj->boxmiddle_smv[2] - eye_position_smv[2];
     meshj->eyedist = sqrt(dx * dx + dy * dy + dz * dz);
-#endif
 
     minalphadir = ALPHA_X;
     mincosangle = 2.0;
@@ -1536,16 +1516,7 @@ void GetSmokeDir(float *mm){
         }
       }
     }
-#ifdef pp_GETMESH
-    if(j < global_scase.meshescoll.nmeshes){
-      meshj->smokedir = iminangle;
-    }
-    else{
-      sceneinfo->smokedir = iminangle;
-    }
-#else
     meshj->smokedir = iminangle;
-#endif
     if(j < global_scase.meshescoll.nmeshes){
       if(meshj->smoke3d_soot != NULL){
         smoke3ddata *soot;

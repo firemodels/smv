@@ -2628,12 +2628,6 @@ int ReadSMV_Configure(void){
     }
   }
 
-#ifdef pp_GETMESH
-  scenedata *InitSceneInfo(void);
-  INIT_PRINT_TIMER(timer_sceneinfo);
-  sceneinfo = InitSceneInfo();
-  PRINT_TIMER(timer_sceneinfo, "sceneinfo");
-#endif
 
   START_TIMER(timer_readsmv);
 
