@@ -269,8 +269,6 @@ extern int double_scale;
 
 SVEXTERN int SVDECL(windowsize_pointer_old, -999);
 
-SVEXTERN float SVDECL(gmin_draw, 1.0), SVDECL(gmax_draw, 0.0);
-
 #ifdef INMAIN
 SVEXTERN char *dimensionless = "dimensionless";
 #else
@@ -327,7 +325,6 @@ SVEXTERN int SVDECL(terrain_normal_skip, 1);
 SVEXTERN int SVDECL(show_terrain_normals, 0), SVDECL(show_terrain_grid,0);
 SVEXTERN int SVDECL(terrain_slice_overlap, 0);
 
-SVEXTERN int SVDECL(use_slice_glui_bounds, 0);
 SVEXTERN int SVDECL(vis_title_gversion,0);
 SVEXTERN int SVDECL(vis_title_smv_version, 1);
 SVEXTERN int SVDECL(vis_title_fds, 0);
@@ -373,7 +370,7 @@ SVEXTERN int SVDECL(slice_temp_bounds_defined, 0);
 SVEXTERN int nplot3dloaded, nsmoke3dloaded, nisoloaded, nsliceloaded, nvsliceloaded;
 SVEXTERN int npartloaded, npatchloaded, npart5loaded, npartloaded;
 SVEXTERN int nplot3dvis, nsmoke3dvis, nisovis, nslicevis, nvslicevis;
-SVEXTERN int npatchvis, npart5vis, npartvis;
+SVEXTERN int npatchvis;
 SVEXTERN int SVDECL(vis_smokemesh, 0), SVDECL(vis_only_smokemesh, 0);
 
 SVEXTERN int SVDECL(nplot3dloaded_old,0),     SVDECL(nsmoke3dloaded_old,0), SVDECL(nisoloaded_old,0);
@@ -398,7 +395,6 @@ SVEXTERN int SVDECL(use_soot_multiplier, 1);
 #ifdef pp_OSX
 SVEXTERN int SVDECL(monitor_screen_height, -1);
 #endif
-SVEXTERN int SVDECL(rollout_count, 0);
 
 SVEXTERN int SVDECL(glui_defined, 0);
 SVEXTERN int SVDECL(update_times,0);
@@ -415,7 +411,6 @@ SVEXTERN int SVDECL(update_texturebar, 0);
 SVEXTERN float SVDECL(iso_valmin, 20.0), SVDECL(iso_valmax, 1020.0);
 SVEXTERN float SVDECL(glui_iso_valmin, 20.0), SVDECL(glui_iso_valmax, 1020.0);
 SVEXTERN float SVDECL(iso_global_min,0.0), SVDECL(iso_global_max,1.0);
-SVEXTERN colorbardata SVDECL(*iso_colorbar, NULL);
 SVEXTERN int SVDECL(show_iso_color, 1);
 SVEXTERN int SVDECL(update_iso_ini, 0);
 
@@ -480,7 +475,7 @@ SVEXTERN int SVDECL(windrose_xy_active, 0), SVDECL(windrose_xz_active, 0), SVDEC
 SVEXTERN int SVDECL(showgeom_inside_domain, 1);
 SVEXTERN int SVDECL(showgeom_outside_domain, 1);
 SVEXTERN int nsootloaded, nhrrpuvloaded, ntemploaded, nco2loaded;
-SVEXTERN int nsootfiles, nhrrpuvfiles, ntempfiles, nco2files;
+SVEXTERN int nco2files;
 SVEXTERN int SVDECL(have_fire, NO_FIRE), SVDECL(have_smoke, NO_SMOKE);
 SVEXTERN int SVDECL(nsmoke3d_temp, 0);
 SVEXTERN int SVDECL(nsmoke3d_co2, 0);
@@ -683,13 +678,9 @@ SVEXTERN int SVDECL(wall_cell_color_flag,0);
 SVEXTERN circdata cvent_circ, object_circ, windrose_circ;
 SVEXTERN int SVDECL(show_all_units,0);
 SVEXTERN int SVDECL(circle_outline,0);
-SVEXTERN unsigned char SVDECL(*glui_slicemin_unit,NULL),SVDECL(*glui_slicemax_unit,NULL);
-SVEXTERN unsigned char SVDECL(*plot3dmin_unit,NULL),SVDECL(*plot3dmax_unit,NULL);
-SVEXTERN unsigned char SVDECL(*partmin_unit,NULL),SVDECL(*partmax_unit,NULL);
 SVEXTERN unsigned char degC[3], degF[3];
 SVEXTERN float SVDECL(tmax_part,16.0);
 SVEXTERN int SVDECL(redirect,0);
-SVEXTERN int SVDECL(time_flag,0);
 SVEXTERN int SVDECL(script_render,0);
 SVEXTERN int SVDECL(disable_gpu,0);
 SVEXTERN int SVDECL(check_colorbar, 0);
@@ -919,7 +910,6 @@ SVEXTERN int SVDECL(boundary_interface_unhide, 0), SVDECL(boundary_loaded, 0);
 SVEXTERN int font_height;
 SVEXTERN void SVDECL(*colorbar_font_ptr, NULL), SVDECL(*font_ptr,NULL);
 
-SVEXTERN float SVDECL(cb_valmin,0.0), SVDECL(cb_valmax,100.0), SVDECL(cb_val,50.0);
 SVEXTERN int SVDECL(cb_colorindex,128);
 SVEXTERN float rgbterrain[4*MAXRGB];
 #ifdef INMAIN
@@ -1039,8 +1029,6 @@ SVEXTERN int nzone_times;
 SVEXTERN int SVDECL(videoSTEREO,0);
 SVEXTERN float SVDECL(fzero,0.25);
 
-SVEXTERN char blank_global[2];
-
 SVEXTERN int SVDECL(glui_post_redisplay_on, 0);
 
 SVEXTERN int SVDECL(demo_mode,0);
@@ -1091,9 +1079,6 @@ SVEXTERN float char_color[4];
 SVEXTERN float rgb_base[MAXRGB][4];
 SVEXTERN float bw_base[MAXRGB][4];
 SVEXTERN float rgb2[MAXRGB][3];
-SVEXTERN float inverse_modelview_setup[16];
-SVEXTERN float modelview_setup[16];
-SVEXTERN float modelview_current[16];
 SVEXTERN float modelview_scratch[16];
 
 SVEXTERN int SVDECL(ncameras_sorted, 0);
@@ -1148,8 +1133,7 @@ SVEXTERN float p3min_loaded[MAXPLOT3DVARS], p3max_loaded[MAXPLOT3DVARS];
 SVEXTERN int setp3chopmin[MAXPLOT3DVARS], setp3chopmax[MAXPLOT3DVARS];
 SVEXTERN float p3chopmin[MAXPLOT3DVARS], p3chopmax[MAXPLOT3DVARS];
 
-SVEXTERN int SVDECL(trainer_pause,0), SVDECL(trainee_location,0);
-SVEXTERN int SVDECL(from_glui_trainer,0);
+SVEXTERN int SVDECL(trainer_pause,0);
 SVEXTERN int SVDECL(trainer_path_old,-3);
 SVEXTERN int SVDECL(trainer_viewpoints,-2);
 SVEXTERN int SVDECL(trainer_path,0);
@@ -1237,8 +1221,6 @@ SVEXTERN int SVDECL(cache_file_data, 1);
 
 SVEXTERN int SVDECL(update_cache_data, 0);
 
-SVEXTERN int SVDECL(editwindow_status,-1);
-
 SVEXTERN int SVDECL(slicefilenumber,0);
 SVEXTERN int SVDECL(nspr,0);
 SVEXTERN int SVDECL(render_skip, RENDER_CURRENT_SINGLE);
@@ -1263,7 +1245,6 @@ SVEXTERN int SVDECL(setpartchopmin,0), SVDECL(setpartchopmax,0);
 SVEXTERN int SVDECL(setpatchchopmin,0), SVDECL(setpatchchopmax,0);
 SVEXTERN float SVDECL(partchopmin,1.0),  SVDECL(partchopmax,0.0);
 SVEXTERN int SVDECL(glui_setslicechopmin, 0), SVDECL(glui_setslicechopmax, 0);
-SVEXTERN float SVDECL(glui_slicechopmin,1.0), SVDECL(glui_slicechopmax,0.0);
 SVEXTERN float SVDECL(patchchopmin,1.0), SVDECL(patchchopmax,0.0);
 SVEXTERN int setisomin, setisomax;
 SVEXTERN float isomin, isomax;
@@ -1348,7 +1329,6 @@ SVEXTERN int SVDECL(contour_type_save, -1);
 SVEXTERN int SVDECL(is_toa_slice, 0);
 SVEXTERN int SVDECL(cullfaces,1);
 SVEXTERN int SVDECL(showonly_hiddenfaces,0);
-SVEXTERN int SVDECL(update_bound_chop_data, 0);
 
 SVEXTERN int SVDECL(windowresized,0);
 
@@ -1468,7 +1448,6 @@ SVEXTERN int SVDECL(tload_skip, 0), SVDECL(tload_step, 1);
 
 SVEXTERN float SVDECL(frameinterval,1);
 
-SVEXTERN int SVDECL(blockages_dirty,0);
 SVEXTERN int SVDECL(canrestorelastview,0);
 
 SVEXTERN int SVDECL(mainwindow_id,0);
@@ -1551,7 +1530,6 @@ SVEXTERN int saveW, saveH;
 SVEXTERN char release_title[1024];
 SVEXTERN char plot3d_title[1024];
 SVEXTERN char SVDECL(*partshortlabel,NULL),SVDECL(*partunitlabel,NULL);
-SVEXTERN char emptylabel[2];
 
 SVEXTERN int nopenvents,nopenvents_nonoutline,ntransparentblocks,ntransparentvents;
 SVEXTERN int nventcolors;
@@ -1644,7 +1622,6 @@ SVEXTERN float xyzbox;
 SVEXTERN float xplts[256*256], yplts[256*256], zplts[256*256];
 SVEXTERN int SVDECL(*targtimeslist,NULL);
 SVEXTERN int SVDECL(*zone_timeslist,NULL);
-SVEXTERN int delete_view_is_disabled;
 SVEXTERN int old_listview;
 
 SVEXTERN int SVDECL(titlesafe_offset,0);
@@ -1684,7 +1661,6 @@ SVEXTERN int SVDECL(csv_loaded, 0), SVDECL(update_csv_load,0);
 SVEXTERN char SVDECL(*INI_fds_filein,NULL);
 SVEXTERN int SVDECL(event_file_exists,0);
 SVEXTERN char SVDECL(*zonelonglabels,NULL), SVDECL(*zoneshortlabels,NULL), SVDECL(*zoneunits,NULL);
-SVEXTERN int SVDECL(overwrite_all,0);
 SVEXTERN tridata SVDECL(**opaque_triangles,NULL),SVDECL(**transparent_triangles,NULL),SVDECL(**alltriangles,NULL);
 SVEXTERN int SVDECL(nopaque_triangles,0),SVDECL(ntransparent_triangles,0);
 SVEXTERN float xyzmaxdiff;
@@ -1723,7 +1699,6 @@ SVEXTERN float viewx, viewy, viewz;
 SVEXTERN int mouse_down_xy0[2];
 SVEXTERN int touring;
 SVEXTERN int SVDECL(update_tour_list,0);
-SVEXTERN float SVDECL(desired_view_height,1.5);
 SVEXTERN int thistime, lasttime;
 SVEXTERN int SVDECL(realtime_flag,0);
 SVEXTERN char timelabel[30];
@@ -1786,7 +1761,6 @@ SVEXTERN colorbardata SVDECL(*colorbarcopyinfo, NULL);
 SVEXTERN int SVDECL(ncolortableinfo, 0);
 SVEXTERN colortabledata SVDECL(*colortableinfo, NULL);
 SVEXTERN int SVDECL(i_colortable_list,0);
-SVEXTERN int SVDECL(toggle_on, 0);
 SVEXTERN int SVDECL(update_load_files, 0);
 SVEXTERN int SVDECL(do_threshold,0);
 SVEXTERN int SVDECL(show_path_knots,0);

@@ -1026,7 +1026,6 @@ void ColorbarMenu(int value){
   if(value>=0){
     colorbartype=value;
     colorbars.iso_colorbar_index=value;
-    iso_colorbar = colorbars.colorbarinfo + colorbars.iso_colorbar_index;
     update_texturebar=1;
     GLUIUpdateListIsoColorobar();
     UpdateCurrentColorbar(colorbars.colorbarinfo+colorbartype);
@@ -3493,7 +3492,6 @@ void TourMenu(int value){
     if(viewtourfrompath==1){
       SetViewPoint(RESTORE_EXTERIOR_VIEW);
     }
-    from_glui_trainer=0;
     for(i=0; i<global_scase.tourcoll.ntourinfo; i++){
       touri = global_scase.tourcoll.tourinfo + i;
       if(touri->display==1){
@@ -3511,7 +3509,6 @@ void TourMenu(int value){
     if(viewtourfrompath==1){
       SetViewPoint(RESTORE_EXTERIOR_VIEW);
     }
-    from_glui_trainer=0;
     selected_tour=NULL;
     if(scriptoutstream!=NULL){
       fprintf(scriptoutstream,"UNLOADTOUR\n");
@@ -5798,11 +5795,9 @@ int GetInternalFaceShow(void){
     cpp_boundsdata *bounds;
     bounds = GLUIGetBoundsData(BOUND_PATCH);
     if(bounds->set_chopmax == 1 || bounds->set_chopmin == 1){
-      update_bound_chop_data = 1;
       show = 1;
     }
     else{
-      update_bound_chop_data = 0;
       if(show_all_interior_patch_data == 0){
         show = 0;
       }

@@ -575,7 +575,6 @@ extern "C" void GLUIColorbarCB(int var){
     SPINNER_cb_rgb2[2]->set_float_val(cb_frgb2[2]);
     break;
   case COLORBAR_TOGGLE:
-    toggle_on = 1;
     ROLLOUT_cb_general->open();
     ROLLOUT_cb_simple->open();
     colorbar_toggle = 1 - colorbar_toggle;
@@ -586,7 +585,6 @@ extern "C" void GLUIColorbarCB(int var){
       LISTBOX_cb_edit->set_int_val(index_colorbar2);
     }
     GLUIColorbarCB(COLORBAR_LIST);
-    toggle_on = 0;
     break;
   case COLORBAR_SIMPLE_ABLE:
     if(colorbars.colorbarinfo[colorbartype].nnodes > 5)break;
@@ -963,9 +961,6 @@ extern "C" void GLUIUpdateColorbarList(void){
 /* ------------------ GLUIColorbarSetup ------------------------ */
 
 extern "C" void GLUIColorbarSetup(int main_window){
-  cb_valmin=0.0;
-  cb_valmax=100.0;
-  cb_val=50.0;
   cb_colorindex=128;
 
   if(colorbar_label!=NULL){

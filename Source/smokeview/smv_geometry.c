@@ -619,60 +619,6 @@ int RectangleInFrustum(float *x11, float *x12, float *x22, float *x21){
    return 1;
 }
 
-/* ------------------ MatMultMat ------------------------ */
-
-void MatMultMat(float *m1, float *m2, float *m3){
-  int i, j, k;
-  int ij;
-
-  for(i=0; i<4; i++){
-    for(j=0; j<4; j++){
-      ij = i+4*j;
-      m3[ij]=0.0;
-      for(k=0; k<4; k++){
-        m3[ij]+=m1[i+4*k]*m2[k+4*j];
-      }
-    }
-  }
-}
-
-/* ------------------ GetInverse ------------------------ */
-
-void GetInverse(float *m, float *mi){
-  int i,j;
-  float *v,*vi;
-
-  /*
-
-  assume m is a 4x4 matrix parttioned as
-
-  q00 q01 q02 v0
-  q10 q11 q12 v1
-  q20 q21 q22 v2
-    0   0   0  a
-
-  where v=(vi) and Q=(qij) is orthogonal ( Q*transpose(Q) = I )
-
-  then inverse(m) =     transpose(Q)   -transpose(Q)*v/a
-                            0                 1/a
-
-  note:  m_ij = m[i+4*j]
-  */
-
-  v=m+12;   /* fourth column of m */
-  vi=mi+12; /* fourth column of inverse(m) */
-  for(i=0; i<3; i++){  /* compute transpose */
-    for(j=0; j<3; j++){
-      mi[i+4*j]=m[j+4*i];
-    }
-    mi[3+4*j]=0.0;
-  }
-  vi[3]=1.0/v[3];
-  vi[0]=-(mi[0]*v[0]+mi[4]*v[1]+ mi[8]*v[2])*vi[3];
-  vi[1]=-(mi[1]*v[0]+mi[5]*v[1]+ mi[9]*v[2])*vi[3];
-  vi[2]=-(mi[2]*v[0]+mi[6]*v[1]+mi[10]*v[2])*vi[3];
-}
-
 /* ------------------ GetScreenMapping ------------------------ */
 
 void GetScreenMapping(float *xyz0, float *screen_perm){
@@ -798,7 +744,6 @@ void GetNewPos(float *oldpos, float dx, float dy, float dz,float local_speed_fac
   oldpos[0] += dx;
   oldpos[1] += dy;
   oldpos[2] += dz;
-  from_glui_trainer=0;
 }
 
 /* ------------------ MakeIBlankCarve ------------------------ */

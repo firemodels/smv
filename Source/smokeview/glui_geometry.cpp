@@ -1315,7 +1315,6 @@ extern "C" void GLUIHideGeometry(void){
   blockageSelect=0;
   GLUICloseRollouts(glui_geometry);
   showedit_dialog=0;
-  editwindow_status=CLOSE_WINDOW;
 }
 
 /* ------------------ GLUIShowGeometry ------------------------ */
@@ -1350,7 +1349,6 @@ extern "C" void GLUIShowTerrain(void){
 
 extern "C" void GLUIHideTerrain(void){
   GLUICloseRollouts(glui_geometry);
-  editwindow_status = CLOSE_WINDOW;
 }
 
 /* ------------------ GLUIUpdateBlockVals ------------------------ */
@@ -1504,7 +1502,6 @@ extern "C" void GLUIObjectCB(int var){
         if(bchighlight->blockage_id>0&&bchighlight->blockage_id<=nchanged_idlist){
           changed_idlist[bchighlight->blockage_id]=1;
         }
-        blockages_dirty=1;
         UpdateUseTextures();
         UpdateFaces();
       }

@@ -147,8 +147,6 @@ void TrainerCB(int var){
         TourMenu(MENU_TOUR_MANUAL);
         rotation_type = ROTATION_2AXIS;
         HandleRotationType(ROTATION_2AXIS);
-        from_glui_trainer = 1;
-        trainee_location = 0;
       }
       TrainerCB(MOVETYPE);
       break;

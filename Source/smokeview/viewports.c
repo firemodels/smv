@@ -2075,9 +2075,6 @@ void ViewportScene(int quad, int view_mode, GLint screen_left, GLint screen_down
       );
     }
 
-    glGetFloatv(GL_MODELVIEW_MATRIX,modelview_setup);
-    GetInverse(modelview_setup,inverse_modelview_setup);
-
     glMultMatrixf(modelview_identity);
 
     glTranslatef(xcen*mscale[0],ycen*mscale[1],zcen*mscale[2]);
@@ -2128,7 +2125,6 @@ void ViewportScene(int quad, int view_mode, GLint screen_left, GLint screen_down
     glTranslatef(-xcen*mscale[0],-ycen*mscale[1],-zcen*mscale[2]);
 
     glGetFloatv(GL_MODELVIEW_MATRIX,modelview_scratch);
-    MatMultMat(inverse_modelview_setup,modelview_scratch,modelview_current);
 
     GetEyePos(modelview_scratch);
 

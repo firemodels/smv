@@ -28,11 +28,8 @@
 void UpdateSmoke3dFileParms(void){
   int i;
 
-  nsootfiles = 0;
   nsootloaded = 0;
-  nhrrpuvfiles = 0;
   nhrrpuvloaded = 0;
-  ntempfiles = 0;
   ntemploaded = 0;
   nco2files = 0;
   nco2loaded = 0;
@@ -42,15 +39,12 @@ void UpdateSmoke3dFileParms(void){
     smoke3di = global_scase.smoke3dcoll.smoke3dinfo + i;
     if(smoke3di->type==SOOT_index){
       if(smoke3di->loaded==1)nsootloaded++;
-      nsootfiles++;
     }
     else if(smoke3di->type==HRRPUV_index){
       if(smoke3di->loaded==1)nhrrpuvloaded++;
-      nhrrpuvfiles++;
     }
     else if(smoke3di->type==TEMP_index){
       if(smoke3di->loaded==1)ntemploaded++;
-      ntempfiles++;
     }
     else if(smoke3di->type==CO2_index){
       if(smoke3di->loaded==1)nco2loaded++;

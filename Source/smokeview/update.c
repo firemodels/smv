@@ -228,8 +228,6 @@ void UpdateFileLoad(void){
   }
   npart5loaded = 0;
   npartloaded = 0;
-  npart5vis = 0;
-  npartvis = 0;
   for(i = 0; i<global_scase.npartinfo; i++){
     partdata *parti;
 
@@ -237,10 +235,6 @@ void UpdateFileLoad(void){
     if(parti->loaded==1){
       npartloaded++;
       npart5loaded++;
-      if(parti->display==1){
-        npartvis++;
-        npart5vis++;
-      }
     }
   }
 
