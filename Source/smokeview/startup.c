@@ -96,13 +96,6 @@ void InitMisc(void){
     plotiso[i]=global_scase.nrgb/2;
   }
 
-  for(i=0; i<16; i++){
-    modelview_setup[i]=0.0;
-  }
-  for(i=0; i<4; i++){
-    modelview_setup[i+4*i]=1.0;
-  }
-
   for(i=0; i<global_scase.meshescoll.nmeshes; i++){
     meshdata *meshi;
 
@@ -1485,7 +1478,6 @@ void InitVars(void){
   glui_foregroundbasecolor[2] = 255 * foregroundbasecolor[2];
   glui_foregroundbasecolor[3] = 255 * foregroundbasecolor[3];
 
-  strcpy(emptylabel,"");
   font_ptr          = GLUT_BITMAP_HELVETICA_12;
   colorbar_font_ptr = GLUT_BITMAP_HELVETICA_10;
 #ifdef pp_OSX
@@ -1517,7 +1509,6 @@ void InitVars(void){
   GetTitle("Smokeview ", release_title);
   GetTitle("Smokeview ", plot3d_title);
 
-  strcpy(blank_global,"");
 
   NewMemory((void **)&iso_colors, 4 * MAX_ISO_COLORS*sizeof(float));
   NewMemory((void **)&iso_colorsbw, 4 * MAX_ISO_COLORS*sizeof(float));

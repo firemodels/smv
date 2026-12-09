@@ -841,8 +841,6 @@ void bounds_dialog::CB(int var){
       updatemenu = 1;
       break;
     case BOUND_PLOT_MINMAX:
-      gmin_draw = plot_min_cpp;
-      gmax_draw = plot_max_cpp;
       break;
     case BOUND_PERCENTILE_MINVAL:
     case BOUND_PERCENTILE_MAXVAL:
@@ -1946,11 +1944,7 @@ extern "C" void GLUIPatchBoundsCPP_CB(int var){
       updatefacelists = 1;
       global_scase.updatefaces = 1;
       if(bounds->set_chopmax == 1 || bounds->set_chopmin == 1){
-        update_bound_chop_data = 1;
         hide_internal_blockages = 0;
-      }
-      else{
-        update_bound_chop_data = 0;
       }
       break;
     case BOUND_VAL_TYPE:
@@ -4580,7 +4574,6 @@ extern "C" void GLUIBoundsSetup(int main_window){
     glui_bounds->close();
     glui_bounds=NULL;
   }
-  overwrite_all=0;
   glui_bounds = GLUI_Master.create_glui( "Files/Data/Coloring",0,dialogX0,dialogY0);
   glui_bounds->hide();
 
@@ -5679,11 +5672,6 @@ extern "C" void GLUIPlot3DBoundCB(int var){
    p3chopmax_temp=p3chopmax[list_p3_index];
    setp3chopmin_temp=setp3chopmin[list_p3_index];
    setp3chopmax_temp=setp3chopmax[list_p3_index];
-   if(global_scase.plot3dinfo!=NULL){
-     plot3dmin_unit = (unsigned char *)global_scase.plot3dinfo->label[list_p3_index].unit;
-     plot3dmax_unit = plot3dmin_unit;
-   }
-
    list_p3_index_old=list_p3_index;
    GLUIPlot3DBoundCB(SETCHOPMINVAL);
    GLUIPlot3DBoundCB(SETCHOPMAXVAL);
@@ -5822,7 +5810,6 @@ extern "C" void GLUIIsoBoundCB(int var){
     iso_outline_offset = (float)iso_outline_ioffset/1000.0;
   break;
   case ISO_COLORBAR_LIST:
-    iso_colorbar = colorbars.colorbarinfo + colorbars.iso_colorbar_index;
     ColorbarMenu(colorbars.iso_colorbar_index);
     updatemenu = 1;
     update_texturebar = 1;
@@ -6125,9 +6112,6 @@ void PartBoundCB(int var){
     partchopmin=prop_new->chopmin;
     partchopmax=prop_new->chopmax;
 
-    partmin_unit = (unsigned char *)prop_new->label->unit;
-    partmax_unit = partmin_unit;
-
     // update controls
 
     ipart5prop_old = ipart5prop;
@@ -6235,12 +6219,8 @@ void SliceBounds2Glui(int slicetype){
     slice_line_contour_num = slicebounds[slicetype].line_contour_num;
     glui_slicemin          = slicebounds[slicetype].dlg_valmin;
     glui_slicemax          = slicebounds[slicetype].dlg_valmax;
-    glui_slicechopmin = slicebounds[slicetype].chopmin;
-    glui_slicechopmax = slicebounds[slicetype].chopmax;
     glui_setslicechopmin = slicebounds[slicetype].setchopmin;
     glui_setslicechopmax = slicebounds[slicetype].setchopmax;
-    glui_slicemin_unit = (unsigned char*)slicebounds[slicetype].label->unit;
-    glui_slicemax_unit = glui_slicemin_unit;
   }
 }
 
@@ -6637,7 +6617,6 @@ extern "C" void GLUISliceBoundCB(int var){
       }
     }
     slice_fileupdate--;
-    use_slice_glui_bounds = 0;
     break;
   case FILE_RELOAD:
     if(research_mode==1){

@@ -776,7 +776,6 @@ EXTERNCPP void UpdateLights(float *pos1, float *pos2);
 
 EXTERNCPP int  BoxInFrustum(float *xx, float *yy, float *zz, int n);
 EXTERNCPP void ExtractFrustum(void);
-EXTERNCPP void GetInverse(float *m, float *mi);
 EXTERNCPP meshdata *GetMesh(float *xyz);
 EXTERNCPP meshdata *GetMeshNoFail(float *xyz);
 EXTERNCPP void GetNewPos(float *oldpos, float dx, float dy, float dz, float speed_factor);
@@ -784,7 +783,6 @@ EXTERNCPP void GetScreenMapping(float *xyz0, float *screen_perm);
 EXTERNCPP int  GetTimeInterval(float val, float *array, int n);
 EXTERNCPP int  InExterior(float *xyz);
 EXTERNCPP void InitClip(void);
-EXTERNCPP void MatMultMat(float *m1, float *m2, float *m3);
 EXTERNCPP void *MakeIBlank(void *arg);
 EXTERNCPP int  MakeIBlankCarve(void);
 EXTERNCPP void MergeClipPlanes(clipdata *ci, clipdata *cj);

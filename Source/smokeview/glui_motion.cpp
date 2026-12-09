@@ -346,7 +346,6 @@ void InsertRollout(GLUI_Rollout *rollout, GLUI *dialog){
   thisrollout->next = next;
   thisrollout->rollout = rollout;
   thisrollout->dialog  = dialog;
-  rollout_count++;
 }
 
 /* ------------------ InitRolloutList ------------------------ */
@@ -1353,7 +1352,6 @@ extern "C" void GLUIMotionSetup(int main_window){
   PANEL_reset1 = glui_motion->add_panel_to_panel(PANEL_reset, "", false);
 
   BUTTON_delete_view = glui_motion->add_button_to_panel(PANEL_reset1, "Delete", DELETE_VIEW, GLUIViewpointCB);
-  delete_view_is_disabled = 0;
   BUTTON_cycle_views_default = glui_motion->add_button_to_panel(PANEL_reset1, "Cycle Default", CYCLEVIEWS_DEFAULT, GLUIViewpointCB);
   BUTTON_cycle_views_user    = glui_motion->add_button_to_panel(PANEL_reset1, "Cycle User",    CYCLEVIEWS_USER,    GLUIViewpointCB);
   BUTTON_cycle_views_all     = glui_motion->add_button_to_panel(PANEL_reset1, "Cycle All",     CYCLEVIEWS_ALL,     GLUIViewpointCB);
@@ -2186,10 +2184,8 @@ extern "C" void GLUISceneMotionCB(int var){
       camera_current->projection_type=projection_type;
       return;
     case EYELEVEL:
-      desired_view_height=1.5;
       break;
     case FLOORLEVEL:
-      desired_view_height=0.6;
       break;
     case CUSTOM_ROTATION_XYZ:
       SnapScene(0);
