@@ -1,5 +1,7 @@
 name: CMake Build
-on: [push, pull_request]
+# Manually build and test Smokeview with CMake.
+on:
+  workflow_dispatch:
 
 jobs:
   build_unix_gcc:
