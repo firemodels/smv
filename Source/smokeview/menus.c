@@ -3268,6 +3268,9 @@ void LoadUnloadMenu(int value){
     }
     LoadPlot2DMenu(MENU_PLOT2D_UNLOAD);
     updatemenu=1;
+    plotstate = GetPlotState(DYNAMIC_PLOTS);
+    UpdateTimes();
+    ForceIdle();
     GLUTPOSTREDISPLAY;
     break;
   case RELOADALL:
