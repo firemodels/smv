@@ -3585,8 +3585,6 @@ void TourMenu(int value){
   GLUIUpdateTourControls();
   plotstate=GetPlotState(DYNAMIC_PLOTS);
   if(value!=-5&&value!=-4)UpdateTimes();
-  callfrom_tourglui=0;
-
 }
 
 /* ------------------ TourCopyMenu ------------------------ */
