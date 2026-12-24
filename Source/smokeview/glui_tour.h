@@ -37,8 +37,6 @@
 #define KEYFRAME_UPDATE_ALL 38
 #define KEYFRAME_SET_TOUR_TIME 47
 
-#define TOURMENU(f) callfrom_tourglui=1;TourMenu(f);callfrom_tourglui=0;
-
 #define KEYFRAME_TOURS_ROLLOUT 0
 #define MODIFY_TOURS_ROLLOUT   1
 

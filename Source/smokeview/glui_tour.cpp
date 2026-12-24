@@ -517,14 +517,14 @@ void TourCB(int var){
   case TOUR_NEXT:
     if(NextTour()==1){
       selected_tour->display=0;
-      TOURMENU(selectedtour_index);
+      TourMenu(selectedtour_index);
       GLUISetTourKeyframe();
     }
     break;
   case TOUR_PREVIOUS:
     if(PrevTour()==1){
       selected_tour->display=0;
-      TOURMENU(selectedtour_index);
+      TourMenu(selectedtour_index);
       GLUISetTourKeyframe();
     }
     break;
@@ -540,7 +540,7 @@ void TourCB(int var){
       TourCB(TOUR_LIST);
     }
     edittour = 1 - edittour;
-    TOURMENU(MENU_TOUR_SHOWDIALOG);
+    TourMenu(MENU_TOUR_SHOWDIALOG);
     GLUIUpdateTourControls();
     TourCB(VIEW1);
     updatemenu=0;
@@ -604,7 +604,7 @@ void TourCB(int var){
     break;
   case VIEWTOURFROMPATH:
     viewtourfrompath = 1 - viewtourfrompath;
-    TOURMENU(MENU_TOUR_VIEWFROMROUTE);
+    TourMenu(MENU_TOUR_VIEWFROMROUTE);
     break;
   case VIEW1:
     CreateTourPaths();
@@ -624,7 +624,6 @@ void TourCB(int var){
     break;
   case KEYFRAME_viewXYZ:
     if(selected_frame != NULL){
-      if(selected_tour-global_scase.tourcoll.tourinfo==0)dirtycircletour=1;
       selected_tour->startup = 0;
       xyz_view = selected_frame->view_smv;
       FDS2SMV_XYZ(xyz_view, glui_tour_view);
@@ -656,7 +655,6 @@ void TourCB(int var){
   case KEYFRAME_tXYZ:
     if(selected_frame != NULL){
       show_tour_hint = 0;
-      if(selected_tour - global_scase.tourcoll.tourinfo == 0)dirtycircletour = 1;
       selected_tour->startup = 0;
       eye = selected_frame->xyz_smv;
       xyz_view = selected_frame->view_smv;
@@ -790,23 +788,23 @@ void TourCB(int var){
     }
     switch(selectedtour_index){
     case TOURINDEX_ALL:
-      TOURMENU(MENU_TOUR_SHOWALL); // show all tours
+      TourMenu(MENU_TOUR_SHOWALL); // show all tours
       GLUISetTourKeyframe();
       break;
     case TOURINDEX_MANUAL:
       edittour=0;
-      TOURMENU(MENU_TOUR_CLEARALL);  // reset tour vis to ini values
+      TourMenu(MENU_TOUR_CLEARALL);  // reset tour vis to ini values
       if(PANEL_node != NULL)PANEL_node->disable();
       if(PANEL_tournavigate!=NULL)PANEL_tournavigate->disable();
       break;
     case TOURINDEX_DEFAULT:
-      TOURMENU(MENU_TOUR_DEFAULT);  // default tour
+      TourMenu(MENU_TOUR_DEFAULT);  // default tour
       break;
     default:
       selected_tour=global_scase.tourcoll.tourinfo + selectedtour_index;
       selected_frame=selected_tour->first_frame.next;
       selected_tour->display=0;
-      TOURMENU(selectedtour_index);
+      TourMenu(selectedtour_index);
       GLUISetTourKeyframe();
       if(PANEL_node != NULL)PANEL_node->enable();
       if(PANEL_tournavigate!=NULL)PANEL_tournavigate->enable();
@@ -854,7 +852,7 @@ void TourCB(int var){
     UpdateViewTour();
     GLUIUpdateTourControls();
     selected_tour->display=0;
-    TOURMENU(selectedtour_index);
+    TourMenu(selectedtour_index);
     if(PANEL_node!=NULL)PANEL_node->enable();
     if(SPINNER_tour_time != NULL){
       if(glui_set_tour_time == 1){
@@ -882,7 +880,7 @@ void TourCB(int var){
     if(thistour!=NULL){
       if(tour_hide==1){
         thistour->display=1;
-        TOURMENU(thistour-global_scase.tourcoll.tourinfo);
+        TourMenu(thistour-global_scase.tourcoll.tourinfo);
         NextTour();
         GLUISetTourKeyframe();
         thistour->display=0;
