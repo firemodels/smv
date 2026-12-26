@@ -1910,6 +1910,7 @@ void UpdatePartColors(partdata *parti, int flag){
 void FinalizePartLoad(partdata *parti){
   int j;
 
+  ThreadJoin(&sorttags_threads);
   for(j = 0; j<global_scase.npartinfo; j++){
     partdata *partj;
 
@@ -1925,7 +1926,7 @@ void FinalizePartLoad(partdata *parti){
   sorting_tags = 1;
   ThreadInit(&sorttags_threads, n_sorttags_threads, use_sorttags_threads, serial_override, SortAllPartTags);
   ThreadRun(sorttags_threads);
-  if(runscript != 0 || streak5show == 1){
+  if(sorttags_threads->use_threads == 0 || runscript != 0 || streak5show == 1){
     ThreadJoin(&sorttags_threads);
   }
 

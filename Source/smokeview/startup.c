@@ -194,23 +194,6 @@ int SetupCase(char *filename){
     FREEMEMORY(iso_filename);
     FREEMEMORY(fedsmv_filename);
 
-#ifdef pp_SMOKE3D_FORCE
-    if(HaveSmoke3D(smv_streaminfo) == 0){
-      FILE *stream_smoke3d = NULL;
-      char *smoke3d_filename = CasePathSmoke3d(&global_scase);
-      stream_smoke3d = FOPEN(smoke3d_filename, "w");
-      if(stream_smoke3d != NULL){
-        fprintf(stream_smoke3d, "SMOKF3D 1 8700.0                                    \n");
-        fprintf(stream_smoke3d, " dummy.xyz                                          \n");
-        fprintf(stream_smoke3d, " SOOT DENSITY                                       \n");
-        fprintf(stream_smoke3d, " rho_C                                              \n");
-        fprintf(stream_smoke3d, " kg / m3                                            \n");
-        fclose(stream_smoke3d);
-        smv_streaminfo = AppendFileBuffer(smv_streaminfo, smoke3d_filename);
-      }
-      FREEMEMORY(smoke3d_filename);
-    }
-#endif
     return_code = ReadSMV(smv_streaminfo);
     if(smv_streaminfo!=NULL){
       FCLOSE(smv_streaminfo);

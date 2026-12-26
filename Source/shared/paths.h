@@ -36,10 +36,6 @@ EXTERNCPP char *CasePathFfmpegCommand(smv_case *scase);
 EXTERNCPP char *CasePathSliceInfo(smv_case *scase);
 // char *deviceinfo_filename;
 EXTERNCPP char *CasePathDeviceInfo(smv_case *scase);
-#ifdef pp_SMOKE3D_FORCE
-// char *smoke3d_filename;
-EXTERNCPP char *CasePathSmoke3d(smv_case *scase);
-#endif
 // char *iso_filename;
 EXTERNCPP char *CasePathIso(smv_case *scase);
 // char *trainer_filename;
